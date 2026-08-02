@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Bella Bite — Order Online</title>
+<meta name="description" content="Order pasta, burgers, broast, pizzas, shawarma and more from Bella Bite — straight to WhatsApp." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <div class="logo">
+      <img src="logo.png" alt="Bella Bite" class="logo-img" />
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" placeholder="Search the menu…" />
+    </div>
+
+    <button class="search-toggle" id="searchToggle" aria-label="Search menu">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+
+    <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+
+  <nav class="category-nav" id="categoryNav" aria-label="Menu categories"></nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="hero-eyebrow"><i class="fa-brands fa-whatsapp"></i> Order in one tap on WhatsApp</span>
+      <h1>Fast food that hits <em>every single time.</em></h1>
+      <p class="lead">Broast, burgers, shawarma, stone-baked pizzas and more — build your order, send it straight to our kitchen, and we'll take it from there.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary-inverse" id="heroCta"><i class="fa-solid fa-utensils"></i> View Full Menu</button>
+        <a class="btn-ghost-inverse" href="#cat-broast"><i class="fa-solid fa-bucket"></i> Today's Bestsellers</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>14</strong><span>Menu Categories</span></div>
+        <div><strong>60+</strong><span>Dishes to Choose</span></div>
+        <div><strong>1-Tap</strong><span>WhatsApp Ordering</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-ticket">
+        <span class="hero-ticket-stamp">SENDING…</span>
+        <div class="hero-ticket-head">
+          <strong>Order Ticket</strong>
+          <span>#BB-2026</span>
+        </div>
+        <div class="hero-ticket-row"><span>2x Zinger Burger</span><span>700</span></div>
+        <div class="hero-ticket-row"><span>1x Large Crown Crust</span><span>1650</span></div>
+        <div class="hero-ticket-row"><span>3x Plain Fries</span><span>450</span></div>
+        <div class="hero-ticket-total"><span>Total</span><span>2800</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<main class="container menu-wrap">
+  <div id="menuStart"></div>
+  <div id="menuSections"><!-- populated by script.js --></div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">Bella Bite</div>
+      <div class="footer-links">
+        <span><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</span>
+        <span><i class="fa-solid fa-clock"></i> Open Daily</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Bella Bite. All rights reserved.</span>
+      <span>Menu prices subject to change without notice.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE CART BAR (phones only) ============ -->
+<button class="mobile-cart-bar" id="mobileCartBar" aria-label="View cart">
+  <span class="mcb-left"><i class="fa-solid fa-cart-shopping"></i> <span id="mcbCount">0 items</span></span>
+  <span class="mcb-right">View Cart · <strong id="mcbAmount">0</strong></span>
+</button>
+
+<!-- ============ CART OVERLAY ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- ============ CART PANEL ============ -->
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h3><i class="fa-solid fa-receipt"></i> Your Order Ticket</h3>
+    <button class="icon-btn" id="closeCart" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"><!-- populated by script.js --></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong id="cartTotal">0</strong>
+    </div>
+    <button class="btn-checkout" id="checkoutBtn" disabled>
+      <i class="fa-solid fa-arrow-right"></i> Proceed to Checkout
+    </button>
+  </div>
+</aside>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal" id="checkoutModal" role="dialog" aria-labelledby="checkoutTitle">
+  <div class="modal-header">
+    <h3 id="checkoutTitle"><i class="fa-solid fa-clipboard-list"></i> Complete Your Order</h3>
+    <button class="icon-btn" id="closeCheckout" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="modal-body">
+    <form id="checkoutForm" novalidate>
+      <div class="order-type-toggle">
+        <label><input type="radio" name="orderType" value="dinein" checked /><span><i class="fa-solid fa-chair"></i>&nbsp; Dine-In</span></label>
+        <label><input type="radio" name="orderType" value="delivery" /><span><i class="fa-solid fa-motorcycle"></i>&nbsp; Delivery</span></label>
+      </div>
+
+      <div class="form-group">
+        <label for="custName">Full Name</label>
+        <input type="text" id="custName" required placeholder="e.g. John Doe" />
+      </div>
+      <div class="form-group">
+        <label for="custPhone">Phone Number</label>
+        <input type="tel" id="custPhone" required placeholder="e.g. +231 xxx xxx xxx" />
+      </div>
+
+      <div id="deliveryFields" style="display:none;">
+        <div class="form-group">
+          <label for="address">Delivery Address &amp; Landmark</label>
+          <textarea id="address" rows="3" placeholder="House, street, area, nearby landmark…"></textarea>
+        </div>
+      </div>
+
+      <div id="dineInFields">
+        <div class="form-group">
+          <label for="numPeople">Number of People (optional)</label>
+          <input type="number" id="numPeople" min="1" placeholder="e.g. 4" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Special Instructions (optional)</label>
+        <textarea id="notes" rows="2" placeholder="Extra sauce, no onions, etc."></textarea>
+      </div>
+
+      <div class="checkout-summary" id="checkoutSummary"><!-- populated by script.js --></div>
+
+      <p class="form-error" id="formError"></p>
+
+      <button type="submit" class="btn-confirm">
+        <i class="fa-brands fa-whatsapp"></i> Confirm &amp; Send on WhatsApp
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ SUCCESS MODAL ============ -->
+<div class="modal" id="successModal" role="dialog" aria-labelledby="successTitle">
+  <div class="modal-header">
+    <h3 id="successTitle">Order Sent</h3>
+    <button class="icon-btn" id="closeSuccess" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="success-body">
+    <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+    <h3>Your order is on its way to us!</h3>
+    <p>We opened WhatsApp with your order details filled in — just hit send there and our team will confirm shortly.</p>
+    <button class="btn-secondary" id="closeSuccess2" onclick="document.getElementById('successModal').classList.remove('open');document.getElementById('cartOverlay').classList.remove('visible');">Continue Browsing</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
